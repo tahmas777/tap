@@ -15,21 +15,22 @@ pipeline {
 
         stage('Environment Check') {
             steps {
-                bat 'java -version'
-                bat 'mvn -version'
+                sh 'java -version'
+                sh 'mvn -version'
             }
         }
 
         stage('UI Tests') {
             steps {
-                bat 'mvn clean test'
+                sh 'mvn clean test'
             }
         }
     }
 
     post {
         always {
-            junit 'target/surefire-reports/*.xml'
+            junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+            archiveArtifacts artifacts: 'target/cucumber-reports/**', allowEmptyArchive: true
         }
     }
 }
