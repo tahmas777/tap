@@ -1,8 +1,10 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'M3'
+    environment {
+        JAVA_HOME  = '/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home'
+        MAVEN_HOME = '/Users/tahmasibasgarli/QA_bootcamp/apache-maven-3.10.3'
+        PATH       = "${MAVEN_HOME}/bin:${JAVA_HOME}/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin"
     }
 
     stages {
